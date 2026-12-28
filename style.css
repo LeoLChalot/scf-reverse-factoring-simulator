@@ -22,6 +22,39 @@ header {
   padding: 16px;
 }
 
+#program-switch {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.switch-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-width: 220px;
+  line-height: 1.35;
+}
+
+.switch-btn small {
+  font-weight: normal;
+  font-size: 0.75rem;
+  color: #aab3c0;
+}
+
+.switch-btn.active {
+  background: var(--gold);
+  color: #222;
+}
+
+.switch-btn.active small {
+  color: #555;
+}
+
 .subtitle { color: #aab3c0; }
 
 main {
@@ -199,6 +232,17 @@ footer { text-align: center; padding: 20px; color: #6b7482; font-size: 0.8rem; }
 @media (max-width: 600px) {
   header {
     padding: 12px 8px;
+  }
+
+  #program-switch {
+    flex-direction: column;
+    margin-top: 10px;
+  }
+
+  .switch-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
   }
 
   header h1 {
