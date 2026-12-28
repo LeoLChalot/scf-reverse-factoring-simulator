@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCF Reverse Factoring Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🏦 SCF Reverse Factoring Simulator</h1>
+  <p class="subtitle">Vous êtes <strong>la banque</strong>. Faites circuler l'argent, sécurisez le risque, gagnez le spread.</p>
+</header>
+
+<main>
+  <section id="board">
+    <div class="actor" id="actor-supplier">
+      <h2>🏭 Fournisseur</h2>
+      <div class="cash" id="cash-supplier">Trésorerie : <span>0 €</span></div>
+      <ul class="holdings" id="holdings-supplier"></ul>
+    </div>
+
+    <div class="actor" id="actor-bank">
+      <h2>🏦 Banque <span class="you">(vous)</span></h2>
+      <div class="cash" id="cash-bank">Trésorerie : <span>0 €</span></div>
+      <ul class="holdings" id="holdings-bank"></ul>
+      <div class="limit" id="limit-display"></div>
+    </div>
+
+    <div class="actor" id="actor-buyer">
+      <h2>🏢 Acheteur</h2>
+      <div class="cash" id="cash-buyer">Trésorerie : <span>0 €</span></div>
+      <ul class="holdings" id="holdings-buyer"></ul>
+    </div>
+
+    <div id="flow-layer"></div>
+  </section>
+
+  <aside id="panel">
+    <div id="step-title"></div>
+    <div id="step-description"></div>
+    <div id="step-actions"></div>
+    <div id="tip" class="hidden"></div>
+  </aside>
+
+  <section id="ledger">
+    <h2>📄 Livre des factures</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Montant</th><th>Échéance</th><th>Statut</th><th>P&L banque</th></tr>
+      </thead>
+      <tbody id="ledger-body"></tbody>
+    </table>
+  </section>
+
+  <section id="pnl">
+    <h2>📈 P&L de la banque</h2>
+    <div id="pnl-details"></div>
+    <div id="pnl-total"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Simulation pédagogique — les montants, taux et mécanismes sont simplifiés et ne représentent pas une offre de Natixis.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

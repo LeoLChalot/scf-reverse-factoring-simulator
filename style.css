@@ -1,0 +1,159 @@
+:root {
+  --bank: #c0392b;
+  --supplier: #2980b9;
+  --buyer: #27ae60;
+  --gold: #f39c12;
+  --bg: #1e2430;
+  --panel: #2a3242;
+  --text: #e8ecf1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  text-align: center;
+  padding: 16px;
+}
+
+.subtitle { color: #aab3c0; }
+
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  padding: 0 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "supplier bank" "supplier buyer";
+  gap: 16px;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 420px;
+}
+
+.actor {
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+}
+
+.actor h2 { margin-top: 0; font-size: 1.1rem; }
+.you { color: var(--gold); font-size: 0.85rem; }
+
+#actor-supplier { grid-area: supplier; border-color: var(--supplier); }
+#actor-bank { grid-area: bank; border-color: var(--bank); }
+#actor-buyer { grid-area: buyer; border-color: var(--buyer); }
+
+.cash span { font-weight: bold; color: var(--gold); }
+
+.holdings { list-style: none; padding: 0; margin: 8px 0 0; }
+.holdings li {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  margin-top: 6px;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+.limit { margin-top: 10px; font-size: 0.85rem; color: #aab3c0; }
+
+.flow {
+  position: absolute;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--gold);
+  color: #222;
+  font-weight: bold;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  animation: fly 1.6s ease-in-out forwards;
+  z-index: 10;
+}
+
+@keyframes fly {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0), var(--dy, 0)) scale(1); opacity: 0; }
+}
+
+#panel {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+#step-title { font-size: 1.1rem; font-weight: bold; color: var(--gold); }
+#step-description { margin-top: 8px; line-height: 1.5; }
+
+#step-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+button {
+  background: var(--gold);
+  border: none;
+  color: #222;
+  font-weight: bold;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button.decline { background: #7f8c8d; color: #fff; }
+
+input[type="range"] { width: 100%; }
+
+label { font-size: 0.9rem; }
+
+#tip {
+  margin-top: 12px;
+  padding: 10px;
+  border-left: 3px solid var(--gold);
+  background: rgba(243, 156, 18, 0.1);
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+.hidden { display: none; }
+
+#ledger, #pnl {
+  grid-column: 1 / -1;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+.status-emitted { color: #f1c40f; }
+.status-confirmed { color: #3498db; }
+.status-offered { color: #9b59b6; }
+.status-financed { color: var(--gold); }
+.status-declined { color: #7f8c8d; }
+.status-paid { color: var(--buyer); }
+
+#pnl-total { font-size: 1.2rem; font-weight: bold; margin-top: 8px; }
+#pnl-total.positive { color: var(--buyer); }
+#pnl-total.negative { color: var(--bank); }
+
+footer { text-align: center; padding: 20px; color: #6b7482; font-size: 0.8rem; }
