@@ -160,7 +160,7 @@ th, td { padding: 8px; text-align: left; border-bottom: 1px solid rgba(255,255,2
 footer { text-align: center; padding: 20px; color: #6b7482; font-size: 0.8rem; }
 
 /* ---- Tablettes et écrans étroits ---- */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   main {
     grid-template-columns: 1fr;
   }
@@ -180,6 +180,18 @@ footer { text-align: center; padding: 20px; color: #6b7482; font-size: 0.8rem; }
 
   #ledger, #pnl {
     order: 2;
+  }
+
+  .actor {
+    padding: 14px;
+  }
+
+  .holdings li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+    line-height: 1.4;
   }
 }
 
@@ -258,6 +270,14 @@ footer { text-align: center; padding: 20px; color: #6b7482; font-size: 0.8rem; }
 
   #ledger, #pnl {
     padding: 12px;
+  }
+
+  #ledger {
+    overflow-x: auto;
+  }
+
+  #ledger table {
+    min-width: 480px;
   }
 
   #ledger h2, #pnl h2 {
