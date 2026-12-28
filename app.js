@@ -51,16 +51,13 @@ function updateBoard() {
     " — Utilisé : " + fmt(outstanding) +
     " (" + Math.round(outstanding / state.programLimit * 100) + "%)";
 
-  renderHoldings("holdings-supplier", ["emitted", "confirmed", "offered", "decision"].map(statusLabelFor).filter(Boolean));
+  const supplierStatuses = ["emitted", "confirmed", "offered", "decision", "declined"];
+  renderHoldings("holdings-supplier", state.invoices.filter(i => supplierStatuses.includes(i.status)));
   renderHoldings("holdings-bank", state.invoices.filter(i => i.status === "financed"));
   renderHoldings("holdings-buyer", state.invoices.filter(i => i.status === "confirmed" || i.status === "offered" || i.status === "decision" || i.status === "financed"));
 
   renderLedger();
   renderPnl();
-}
-
-function statusLabelFor(status) {
-  return state.invoices.filter(i => i.status === status);
 }
 
 function renderHoldings(id, items) {
