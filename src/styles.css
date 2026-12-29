@@ -211,6 +211,24 @@ th, td { padding: 8px; text-align: left; border-bottom: 1px solid rgba(255,255,2
 #pnl-total.positive { color: var(--buyer); }
 #pnl-total.negative { color: var(--bank); }
 
+#export {
+  grid-column: 1 / -1;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.export-hint {
+  font-size: 0.9rem;
+  color: #aab3c0;
+}
+
+.export-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 footer { text-align: center; padding: 20px; color: #6b7482; font-size: 0.8rem; }
 
 /* ---- Tablettes et écrans étroits ---- */
