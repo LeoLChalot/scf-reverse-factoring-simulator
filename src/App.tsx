@@ -6,6 +6,7 @@ import Board, { type BoardData } from './components/Board';
 import StepPanel from './components/StepPanel';
 import Ledger from './components/Ledger';
 import PnlPanel from './components/PnlPanel';
+import ExportPanel from './components/ExportPanel';
 
 const RECEIVABLE_HOLDINGS = ['confirmed', 'offered', 'decision', 'financed'];
 const PAYABLE_HOLDINGS = ['disbursed'];
@@ -43,6 +44,7 @@ export default function App() {
         <StepPanel state={state} remaining={remaining} dispatch={dispatch} />
         <Ledger state={state} />
         <PnlPanel state={state} />
+        <ExportPanel state={state} />
       </main>
       <footer>
         <p>
