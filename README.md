@@ -1,23 +1,32 @@
 # SCF Reverse Factoring Simulator
 
-Application web ludique pour comprendre les flux financiers d'un programme de
-Supply Chain Financing (Reverse Factoring) vu côté banque.
+Application web ludique pour comprendre les flux financiers des programmes de
+Supply Chain Financing, vue côté banque. Deux programmes sont simulés :
 
-## Principe
+- **Deal Receivable** : les fournisseurs (Sellers) demandent à être payés en
+  avance lors de la validation de leurs factures avec l'acheteur (reverse
+  factoring : confirmation acheteur, escompte, remboursement à l'échéance).
+- **Deal Payable** : l'acheteur (Buyer) demande des fonds à la banque pour payer
+  ses fournisseurs comptant (prêt, double flux, remboursement principal +
+  intérêts à l'échéance).
 
-Vous incarnez la banque. À chaque tour, une facture fournisseur traverse les
-étapes du reverse factoring : émission, confirmation acheteur, décision de
-financement (escompte), paiement anticipé, remboursement à l'échéance.
-Vous visualisez les flux d'argent, le P&L de la banque et les limites du
-programme.
+## Stack
 
-## Utilisation
+- [React 18](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vitejs.dev)
+- State de jeu géré par un reducer typé (`src/game/reducer.ts`), interface
+  décomposée en composants (`src/components/`)
 
-Ouvrez simplement `index.html` dans un navigateur, ou servez le dossier
-statiquement (ex. GitHub Pages). Aucune dépendance, aucun build.
+## Démarrage
 
-## Contenu
+```bash
+npm install
+npm run dev      # serveur de développement
+npm run build    # type-check (tsc) + build de production (dist/)
+npm run preview  # prévisualisation du build
+```
 
-- `index.html` : plateau de jeu et interface
-- `style.css` : mise en forme
-- `app.js` : moteur de simulation et logique des étapes
+## Déploiement
+
+Le projet est déployé sur [Vercel](https://vercel.com) : le build Vite est
+détecté automatiquement (`npm run build`, sortie `dist/`).
