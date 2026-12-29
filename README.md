@@ -14,11 +14,18 @@ Supply Chain Financing, vue côté banque. Deux programmes sont simulés :
 
 - [React 18](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
 - [Vite](https://vitejs.dev)
-- State de jeu géré par un reducer typé (`src/game/reducer.ts`), interface
-  décomposée en composants (`src/components/`)
-- Tests unitaires [Vitest](https://vitest.dev) sur le moteur de jeu et l'export
-  (`src/game/reducer.test.ts`, `src/export.test.ts`)
-- Export du portefeuille traité en CSV et JSON (boutons dans l'interface)
+
+## Fonctionnalités
+
+- **Simulateur** : les deux programmes pas-à-pas (Receivable et Payable), P&L, limite du programme, export CSV/JSON, responsive mobile/tablette/desktop.
+- **Créer un deal** : formulaire adapté au type de deal (Receivable/Payable) avec listes déroulantes pour la devise, l'acheteur (Buyer), les fournisseurs (Sellers), le délai et le taux de référence.
+- **Middle Office** : création de facilités (Facilities) rattachées aux deals et simulation de tirages/remboursements (Funding Events) avec contrôle des montants engagés et taux d'utilisation.
+
+## Architecture
+
+- **Stack** : [React 18](https://react.dev) + [TypeScript](https://www.typescriptlang.org) + [Vite](https://vitejs.dev)
+- State de jeu géré par un reducer typé (`src/game/reducer.ts`), portefeuille de deals/facilités/tirages par un second reducer (`src/portfolio/reducer.ts`), interface décomposée en vues (`src/views/`) et composants (`src/components/`), navigation par sidebar (desktop/tablette) ou menu coulissant (mobile).
+- Tests unitaires [Vitest](https://vitest.dev) : moteur de jeu (`src/game/reducer.test.ts`), export (`src/export.test.ts`), portefeuille Middle Office (`src/portfolio/reducer.test.ts`).
 
 ## Démarrage
 
